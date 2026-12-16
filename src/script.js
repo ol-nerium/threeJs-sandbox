@@ -13,50 +13,68 @@ camera.position.y = 1;
 camera.position.z = 5;
 
 scene.add(camera);
-// camera.lookAt(new THREE.Vector3(1, 1, 1));
 
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 document.body.appendChild(renderer.domElement);
 
-const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
-const cube = new THREE.Mesh(geometry, material);
+// const geometry = new THREE.BoxGeometry(1, 1, 1);
+// const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+// const cube = new THREE.Mesh(geometry, material);
 
-cube.position.y = 1.5;
-cube.position.x = 1.5;
-cube.scale.x = 2;
-cube.scale.y = 0.05;
+// cube.position.y = 1.5;
+// cube.position.x = 1.5;
+// cube.scale.x = 2;
+// cube.scale.y = 0.05;
 
-// camera.lookAt(cube.position);
+const group = new THREE.Group();
+scene.add(group);
 
-scene.add(cube);
+const cube1 = new THREE.Mesh(
+  new THREE.BoxGeometry(1, 1, 1),
+  new THREE.MeshBasicMaterial({ color: 0x00ff00 }),
+);
+group.add(cube1);
+
+const cube2 = new THREE.Mesh(
+  new THREE.BoxGeometry(1, 1, 1),
+  new THREE.MeshBasicMaterial({ color: 0x0000ff }),
+);
+group.add(cube2);
+
+const cube3 = new THREE.Mesh(
+  new THREE.BoxGeometry(1, 1, 1),
+  new THREE.MeshBasicMaterial({ color: 0xff0000 }),
+);
+group.add(cube3);
+
+// scene.add(cube);
+
+cube1.position.y = 1.5;
+cube1.position.x = 1.5;
+cube1.scale.x = 2;
+cube1.scale.y = 0.05;
+
+cube2.position.y = 0;
+cube2.position.x = 0;
+cube2.scale.x = 2;
+cube2.scale.y = 0.05;
+
+cube3.position.y = -1.5;
+cube3.position.x = 1.5;
+cube3.scale.x = 2;
+cube3.scale.y = 0.05;
 
 const axesHelper = new THREE.AxesHelper(3);
 scene.add(axesHelper);
 
-// renderer.render(scene, camera);
-
-let direction = -1;
 function animate(time) {
-  cube.rotation.x = time / 2000;
-  cube.rotation.y = time / 1000;
-
-  // cube.position.x = cube.position.x + 0.003 * direction;
-  // cube.position.y = cube.position.y + 0.002 * direction;
-
-  // if (Math.abs(cube.position.x) > 1.5 || Math.abs(cube.position.y) > 5)
-  //   direction *= -1;
-
-  // camera.position.z += 0.05 * direction;
-  // if (
-  //   cube.position.distanceTo(camera.position) < 1 ||
-  //   cube.position.distanceTo(camera.position) > 6
-  // )
-  //   direction *= -1;
-  // console.log(cube.position.distanceTo(camera.position));
-  // cube.position.normalize();
+  // group.rotation.x = time / 2000;
+  group.rotation.x = time / 1000;
+  cube1.rotation.y = time / 1000;
+  cube2.rotation.y = -time / 2000;
+  cube3.rotation.y = time / 1000;
 
   renderer.render(scene, camera);
 }
